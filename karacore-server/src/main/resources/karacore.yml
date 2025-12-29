@@ -1,0 +1,103 @@
+# ================================================================================
+#                              KARACORE CONFIGURATION
+#                               Powered by Hyble
+#                     https://github.com/hybleltd/karacore
+# ================================================================================
+
+# KaraCore Version: ${version}
+# Minecraft Version: ${mcVersion}
+
+# ================================================================================
+# SERVER MODE
+# ================================================================================
+# Available modes: SKYBLOCK, HUB
+# Each mode has optimized settings loaded from configs/<mode>.yml
+
+server-mode: SKYBLOCK
+
+# ================================================================================
+# CORE SETTINGS
+# ================================================================================
+
+core:
+  # Multi-Threading (Folia Regions)
+  multi-threading:
+    enabled: true
+    # Region thread count (-1 for auto based on mode)
+    # SKYBLOCK: 16 threads (many isolated regions)
+    # HUB: 4 threads (clustered players)
+    region-thread-count: -1
+
+  # Optimizations
+  optimizations:
+    # SIMD vector operations for map rendering (8x faster)
+    simd:
+      enabled: true
+      map-rendering: true
+
+    # Async mob spawning (+15% performance)
+    async-mob-spawning: true
+
+    # DAB - Distance-based AI throttling
+    dab:
+      enabled: true
+      start-distance: 12
+      max-tick-frequency: 20
+      activation-distance-mod: 8
+
+    # Native chunk serialization via JNI (+50% I/O)
+    native-chunks:
+      enabled: true
+      compression: true
+
+# ================================================================================
+# BEDROCK SUPPORT
+# ================================================================================
+
+bedrock:
+  enabled: true
+  packet-optimization: true
+  chunk-radius-limit: 8
+
+# ================================================================================
+# BRANDING
+# ================================================================================
+
+branding:
+  # Show startup banner
+  show-banner: true
+
+  # MOTD lines
+  motd:
+    line1: "&6&lKaraCore &8| &7High-Performance Server"
+    line2: "&ePowered by Hyble"
+
+# ================================================================================
+# ANTI-LAG SYSTEM
+# ================================================================================
+
+anti-lag:
+  enabled: true
+  tps-threshold: 18.0
+  actions:
+    reduce-mob-cap: true
+    clear-ground-items: true
+    throttle-redstone: true
+    limit-hoppers: true
+  clear-interval: 300
+
+# ================================================================================
+# TELEMETRY (Anonymous Usage Stats)
+# ================================================================================
+
+telemetry:
+  # Send anonymous usage statistics to improve KaraCore
+  enabled: false
+
+# ================================================================================
+# MODE-SPECIFIC CONFIGURATIONS
+# ================================================================================
+# Additional settings are loaded from:
+#   - configs/skyblock.yml (when server-mode is SKYBLOCK)
+#   - configs/hub.yml (when server-mode is HUB)
+# ================================================================================

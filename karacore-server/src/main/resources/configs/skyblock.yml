@@ -1,0 +1,169 @@
+# ================================================================================
+#                         KARACORE - SKYBLOCK CONFIGURATION
+#                               Powered by Hyble
+#                     https://github.com/hybleltd/karacore
+# ================================================================================
+#
+# This configuration is loaded when server-mode is set to SKYBLOCK in karacore.yml
+# Optimized for island-based gameplay with 500+ concurrent players.
+#
+# ================================================================================
+
+skyblock:
+  # ==============================================================================
+  # BRANDING
+  # ==============================================================================
+  branding:
+    mode-name: "SKYBLOCK"
+    display-name: "&6Sky&eBlock &8- Powered by Hyble"
+
+  # ==============================================================================
+  # ISLAND SETTINGS
+  # ==============================================================================
+  islands:
+    # Default island size in blocks
+    default-size: 100
+
+    # Spacing between islands in blocks
+    spacing: 150
+
+    # Teleport players to spawn when falling into void
+    void-teleport: true
+
+    # Maximum members per island
+    max-members: 10
+
+    # Island height (Y level for new islands)
+    height: 100
+
+  # ==============================================================================
+  # REGION OPTIMIZATION (Multi-Threading)
+  # ==============================================================================
+  region-optimization:
+    # Each island runs in its own region (parallel processing)
+    island-isolation: true
+
+    # One island per region thread
+    one-island-per-region: true
+
+    # Preload chunks around islands aggressively
+    aggressive-chunk-preload: true
+
+    # Number of parallel region threads
+    # Recommended: Number of CPU cores (max 16)
+    region-threads: 16
+
+    # Chunk cache size per island in MB
+    chunk-cache-per-island: 128
+
+  # ==============================================================================
+  # PERFORMANCE
+  # ==============================================================================
+  performance:
+    # Target TPS (20.0 = perfect)
+    target-tps: 20.0
+
+    # Maximum entities per island
+    entity-per-island-limit: 200
+
+    # Hopper check interval in ticks (higher = less lag)
+    hopper-check-interval: 8
+
+    # Maximum redstone updates per tick
+    redstone-update-limit: 100
+
+    # Spawner tick rate (higher = less frequent)
+    spawner-tick-rate: 2
+
+  # ==============================================================================
+  # ANTI-LAG (Skyblock Tuned)
+  # ==============================================================================
+  anti-lag:
+    enabled: true
+
+    # TPS threshold to trigger anti-lag measures
+    tps-threshold: 18.0
+
+    # Actions to take when TPS drops
+    actions:
+      # Reduce hopper transfer checks
+      reduce-hopper-checks: true
+
+      # Limit redstone updates
+      limit-redstone: true
+
+      # Throttle mob spawners
+      throttle-spawners: true
+
+      # Clear ground items
+      clear-ground-items: true
+
+      # Merge similar entities
+      merge-entities: true
+
+    # Interval to clear ground items (seconds)
+    clear-interval: 300
+
+    # Warning message when anti-lag activates
+    warn-players: true
+
+  # ==============================================================================
+  # BEDROCK SUPPORT
+  # ==============================================================================
+  bedrock:
+    enabled: true
+    packet-optimization: true
+
+    # Chunk render distance for Bedrock players
+    chunk-radius-limit: 8
+
+    # Optimize entity rendering for Bedrock
+    entity-render-optimization: true
+
+  # ==============================================================================
+  # CUSTOM FEATURES
+  # ==============================================================================
+  features:
+    # Built-in metrics and monitoring
+    metrics: true
+
+    # Security layer
+    security: true
+
+    # Custom MOTD system
+    custom-motd: true
+
+    # Island level calculation
+    island-levels: true
+
+  # ==============================================================================
+  # WORLD SETTINGS
+  # ==============================================================================
+  world:
+    # World name for islands
+    name: "skyblock_world"
+
+    # Environment type
+    environment: NORMAL
+
+    # Void world (no terrain generation)
+    void-generator: true
+
+    # World border
+    border:
+      enabled: true
+      size: 100000
+      center-x: 0
+      center-z: 0
+
+  # ==============================================================================
+  # ECONOMY INTEGRATION
+  # ==============================================================================
+  economy:
+    enabled: true
+
+    # Per-island balance
+    per-island-balance: true
+
+    # Starting balance
+    starting-balance: 1000.0

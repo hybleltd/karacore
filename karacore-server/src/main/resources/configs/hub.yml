@@ -1,0 +1,236 @@
+# ================================================================================
+#                           KARACORE - HUB CONFIGURATION
+#                               Powered by Hyble
+#                     https://github.com/hybleltd/karacore
+# ================================================================================
+#
+# This configuration is loaded when server-mode is set to HUB in karacore.yml
+# Optimized for lobby/hub servers with clustered players.
+#
+# ================================================================================
+
+hub:
+  # ==============================================================================
+  # BRANDING
+  # ==============================================================================
+  branding:
+    mode-name: "HUB"
+    display-name: "&6Hub &8- Powered by Hyble"
+
+  # ==============================================================================
+  # LOBBY SETTINGS
+  # ==============================================================================
+  lobby:
+    # Spawn location (world,x,y,z,yaw,pitch)
+    spawn-point: "world,0,100,0,0,0"
+
+    # Spawn radius for randomized spawning
+    spawn-radius: 10
+
+    # Protect spawn area
+    protect-spawn: true
+
+    # Protection radius
+    protection-radius: 50
+
+    # Teleport to spawn on void fall
+    void-teleport: true
+
+    # Void teleport height
+    void-height: 0
+
+  # ==============================================================================
+  # REGION OPTIMIZATION (Multi-Threading)
+  # ==============================================================================
+  region-optimization:
+    # Hub uses single/few regions (players clustered)
+    single-region: true
+
+    # Fewer threads for hub (players close together)
+    region-threads: 4
+
+    # Chunk preload radius around spawn
+    chunk-preload-radius: 5
+
+    # Keep spawn chunks loaded
+    keep-spawn-loaded: true
+
+  # ==============================================================================
+  # PERFORMANCE (Hub Tuned)
+  # ==============================================================================
+  performance:
+    # Target TPS
+    target-tps: 20.0
+
+    # Maximum entities in hub
+    entity-limit: 100
+
+    # Disable mob spawning entirely
+    disable-mob-spawning: true
+
+    # Disable weather
+    disable-weather: true
+
+    # Disable fire spread
+    disable-fire-spread: true
+
+    # Disable block physics (falling sand, etc.)
+    disable-block-physics: false
+
+    # Disable redstone
+    disable-redstone: false
+
+  # ==============================================================================
+  # PACKET REDUCTION (Critical for Hub Performance)
+  # ==============================================================================
+  packet-reduction:
+    enabled: true
+
+    # Combine multiple packets
+    combine-packets: true
+
+    # Reduce entity update frequency
+    reduce-entity-updates: true
+
+    # Entity update interval (ticks)
+    entity-update-interval: 4
+
+    # Particle render distance (blocks)
+    particle-distance: 16
+
+    # Sound render distance (blocks)
+    sound-distance: 32
+
+    # Hide player armor for distant players
+    distant-armor-hide: true
+    distant-armor-distance: 32
+
+  # ==============================================================================
+  # ANTI-LAG (Hub Priority)
+  # ==============================================================================
+  anti-lag:
+    enabled: true
+
+    # Stricter threshold for hub (must be smooth)
+    tps-threshold: 19.0
+
+    # Actions
+    actions:
+      # Disable entity AI entirely
+      disable-entity-ai: true
+
+      # Reduce particles
+      reduce-particles: true
+
+      # Clear ground items frequently
+      clear-ground-items: true
+
+      # Limit player visibility
+      limit-player-visibility: false
+
+    # Clear items every 60 seconds
+    clear-interval: 60
+
+  # ==============================================================================
+  # BEDROCK SUPPORT
+  # ==============================================================================
+  bedrock:
+    enabled: true
+    packet-optimization: true
+
+    # Lower chunk radius for hub
+    chunk-radius-limit: 6
+
+    # Optimize entity rendering
+    entity-render-optimization: true
+
+  # ==============================================================================
+  # CUSTOM FEATURES
+  # ==============================================================================
+  features:
+    # Metrics enabled
+    metrics: true
+
+    # Security layer
+    security: true
+
+    # Custom MOTD
+    custom-motd: true
+
+    # Show fake player count in server list
+    fake-players:
+      enabled: false
+      mode: ADD  # ADD, SET, RANDOM
+      value: 50
+
+  # ==============================================================================
+  # PLAYER SETTINGS
+  # ==============================================================================
+  player:
+    # Disable hunger
+    disable-hunger: true
+
+    # Disable fall damage
+    disable-fall-damage: true
+
+    # Disable PvP
+    disable-pvp: true
+
+    # Disable item drop
+    disable-item-drop: true
+
+    # Disable item pickup
+    disable-item-pickup: true
+
+    # Disable block break
+    disable-block-break: true
+
+    # Disable block place
+    disable-block-place: true
+
+    # Flight allowed
+    allow-flight: false
+
+    # Double jump
+    double-jump:
+      enabled: true
+      velocity: 1.0
+      cooldown: 3
+
+  # ==============================================================================
+  # WORLD SETTINGS
+  # ==============================================================================
+  world:
+    # World name
+    name: "hub"
+
+    # Fixed time (-1 for normal cycle)
+    fixed-time: 6000
+
+    # Fixed weather
+    fixed-weather: CLEAR
+
+    # World border
+    border:
+      enabled: true
+      size: 500
+      center-x: 0
+      center-z: 0
+
+  # ==============================================================================
+  # SERVER SELECTOR
+  # ==============================================================================
+  server-selector:
+    enabled: true
+
+    # Item in hotbar
+    item:
+      slot: 4
+      material: COMPASS
+      name: "&6&lServer Selector"
+      lore:
+        - "&7Click to open"
+        - "&7server menu"
+
+    # Open on right-click
+    open-on-right-click: true
